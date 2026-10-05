@@ -2,38 +2,66 @@ import * as service from '../services/serviceVagas.js'
 
 export const createVagas = async (req, res) => {
   try {
-    const { endereco, idade_i, idade_f, remuneracao, data_horario, descricao,
-       carga_horaria, requisito, continuidade, escala, beneficios, id_pessoa, ativa, quantidade } = req.body
-    const vagas = await service.createVagas({ endereco, idade_i, idade_f, remuneracao, data_horario, descricao,
-       carga_horaria, requisito, continuidade, escala, beneficios, id_pessoa, ativa, quantidade })
+    const {
+      endereco,
+      idade_i,
+      idade_f,
+      remuneracao,
+      data_horario,
+      descricao,
+      carga_horaria,
+      requisito,
+      continuidade,
+      escala,
+      beneficios,
+      id_pessoa,
+      ativa,
+      quantidade,
+    } = req.body
+    const vagas = await service.createVagas({
+      endereco,
+      idade_i,
+      idade_f,
+      remuneracao,
+      data_horario,
+      descricao,
+      carga_horaria,
+      requisito,
+      continuidade,
+      escala,
+      beneficios,
+      id_pessoa,
+      ativa,
+      quantidade,
+    })
 
     res.status(201).json({
       sucesso: true,
-      dados: vagas
+      dados: vagas,
     })
-  } catch(erro) {
+  } catch (erro) {
     res.status(400).json({
       sucesso: false,
-      erro: erro.message
+      erro: erro.message,
     })
   }
 }
 
-export const getVagas = async(req, res) =>{
-  try{
-  const candidato = await service.getVagas()
+// export const getCandidato = async(req, res) =>{
+//   try{
+//   const candidato = await service.getCandidato()
 
-  res.status(200).json({
-    sucesso: true,
-    dados: candidato
-  })
-}catch(erro){
-  res.status(400).json({
-    sucesso: false,
-    erro: erro.message
-  })
-} 
-}
+//   res.status(200).json({
+//     sucesso: true,
+//     dados: candidato
+//   })
+// }catch(erro){
+//   res.status(400).json({
+//     sucesso: false,
+//     erro: erro.message
+//   })
+// }
+// }
 
 // export const getCandidatoID = async(req, res) =>{
 //   try{
@@ -48,7 +76,7 @@ export const getVagas = async(req, res) =>{
 //     sucesso: false,
 //     erro: erro.message
 //   })
-// } 
+// }
 // }
 
 // export const updateCandidato = async(req, res) =>{

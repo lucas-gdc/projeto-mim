@@ -16,42 +16,47 @@ export const createVagas = async ({
   ativa,
   quantidade,
 }) => {
+
+  if (idade_i <= 0 || idade_f <= 0 || quantidade <= 0 || remuneracao <= 0) {
+    throw new Error('Não pode cadastrar nehuma das idades, quantidades ou remunerações menores que 0!')
+  }
+
   if (
-    endereco &&
-    idade_i &&
-    idade_f &&
-    remuneracao &&
-    data_horario &&
-    descricao &&
-    carga_horaria &&
-    requisito &&
-    continuidade &&
-    escala &&
-    beneficios &&
-    id_pessoa &&
-    ativa &&
-    quantidade
+    !endereco &&
+    !idade_i &&
+    !idade_f &&
+    !remuneracao &&
+    !data_horario &&
+    !descricao &&
+    !carga_horaria &&
+    !requisito &&
+    !continuidade &&
+    !escala &&
+    !beneficios &&
+    !id_pessoa &&
+    !ativa &&
+    !quantidade
   ) {
-    const vagas = await Vagas.create({
-      endereco,
-      idade_i,
-      idade_f,
-      remuneracao,
-      data_horario,
-      descricao,
-      carga_horaria,
-      requisito,
-      continuidade,
-      escala,
-      beneficios,
-      id_pessoa,
-      ativa,
-      quantidade,
-    })
-    return vagas
-  }else{
     throw new Error('Os campos precisam ser preenchidos corretamente!')
   }
+
+  const vagas = await Vagas.create({
+    endereco,
+    idade_i,
+    idade_f,
+    remuneracao,
+    data_horario,
+    descricao,
+    carga_horaria,
+    requisito,
+    continuidade,
+    escala,
+    beneficios,
+    id_pessoa,
+    ativa,
+    quantidade,
+  })
+  return vagas
 }
 
 // export const getPartido = async()=>{

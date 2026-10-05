@@ -5,7 +5,7 @@ const roteador = express.Router()
 
 roteador.post('/', controller.createVagas)
 
-roteador.get('/', controller.getVagas)
+// roteador.get('/', controller.getVagas)
 
 // roteador.put('/:id', controller.updateVagas)
 
