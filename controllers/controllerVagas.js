@@ -47,21 +47,21 @@ export const createVagas = async (req, res) => {
   }
 }
 
-// export const getCandidato = async(req, res) =>{
-//   try{
-//   const candidato = await service.getCandidato()
+export const getVagas = async(req, res) =>{
+  try{
+  const vagas = await service.getVagas()
 
-//   res.status(200).json({
-//     sucesso: true,
-//     dados: candidato
-//   })
-// }catch(erro){
-//   res.status(400).json({
-//     sucesso: false,
-//     erro: erro.message
-//   })
-// }
-// }
+  res.status(200).json({
+    sucesso: true,
+    dados: vagas
+  })
+}catch(erro){
+  res.status(400).json({
+    sucesso: false,
+    erro: erro.message
+  })
+}
+}
 
 // export const getCandidatoID = async(req, res) =>{
 //   try{

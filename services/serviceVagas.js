@@ -59,15 +59,15 @@ export const createVagas = async ({
   return vagas
 }
 
-// export const getPartido = async()=>{
-//   const partido = await Partido.findAll()
+export const getVagas = async()=>{
+  const vagas = await Vagas.findAll()
 
-//   if(!partido){
-//     throw new Error('Nenhum partido registrado')
-//   }
+  if(!vagas){
+    throw new Error('Nenhuma vaga registrada')
+  }
 
-//   return partido
-// }
+  return vagas
+}
 
 // export const updatePartido = async(id, {nome})=>{
 //   const partido = await Partido.findByPk(id)
