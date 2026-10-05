@@ -13,7 +13,7 @@ pessoa
 	| id - PK - INT
 	| cpf - TEXT - UNIQUE
 	| nome
-	| data nascimento - DATE
+	| data nascimento - TEXT
 	| endereco
 	| email
 	| telefone
@@ -28,7 +28,7 @@ vagas
 	| idade_i - INT
 	| idade_f - INT
 	| remuneração - DECIMAL
-	| data horário - DATE
+	| data_horario - TEXT
 	| descricao
 	| carga_horaria
 	| requisito
@@ -36,8 +36,8 @@ vagas
 	| escala
 	| beneficios
 	| id_pessoa - INT
-	| data criação - DATE
-	| data modificação - DATE
+	| data_criacao - DATE
+	| data_modificacao - DATE
 	| ativa - BOOL
 	| quantidade - INT
 ```
