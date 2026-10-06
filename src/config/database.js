@@ -21,3 +21,5 @@ export const conexao = () => {
     process.exit(1)
   }
 }
+
+export default  sequelize

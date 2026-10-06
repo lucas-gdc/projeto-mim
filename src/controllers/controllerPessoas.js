@@ -1,4 +1,4 @@
-import * as pessoaService from '../service/pessoaService.js'
+import * as pessoaService from '../services/servicePessoas.js'
 
 export  async function listar (req,res) {
     const pessoas = await pessoaService.listarPessoas()

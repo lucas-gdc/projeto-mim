@@ -2,21 +2,6 @@
   "name": "projeto-integrador",
   "version": "1.0.0",
   "description": "",
-<<<<<<< HEAD
-  "keywords": [],
-  "license": "ISC",
-  "author": "",
-  "type": "module",
-  "main": "server.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^5.2.1",
-    "sequelize": "^6.37.8",
-    "sqlite3": "^6.0.1"
-=======
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -31,6 +16,5 @@
     "sequelize": "^6.37.8",
     "sqlite3": "^6.0.1",
     "validar-cpf": "^3.1.1"
->>>>>>> origin/pessoas
   }
 }
