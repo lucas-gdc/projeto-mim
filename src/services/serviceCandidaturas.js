@@ -4,9 +4,9 @@ export async function listarCandidatura() {
     return await candidatura.findAll({ order: [['id', 'ASC']] })
 }
 export async function buscarCandidaturaPorId(id) {
-    const candidatura = await candidatura.findByPk(id)
+    const Candidatura = await candidatura.findByPk(id)
     console.log(id)
-    return candidatura
+    return Candidatura
 }
 
 export async function cadastrarCandidatura(dados) {
@@ -34,20 +34,22 @@ export async function atualizarCandidatura(id, dados) {
 
 export async function aprovadoParaVaga(id) {
     const candidaturaEncontrada = await buscarCandidaturaPorId(id);
-    if (!candidaturaEncontrada){
+    if (!candidaturaEncontrada) {
         return "Candidatura não encontrado"
     }
-    candidaturaEncontrada.aprovado = true
+    candidaturaEncontrada.aprovar = true
+    await candidaturaEncontrada.save()
     return candidaturaEncontrada
 }
 
 export async function selecionadoParaVaga(id) {
-const candidaturaEncontrada = await buscarCandidaturaPorId(id);
-    if (!candidaturaEncontrada){
+    const candidaturaEncontrada = await buscarCandidaturaPorId(id);
+    if (!candidaturaEncontrada) {
         return "Candidatura não encontrado";
     }
-    if (candidaturaEncontrada.aprovado === true){
+    if (candidaturaEncontrada.aprovar === true) {
         candidaturaEncontrada.selecionado = true;
+        await candidaturaEncontrada.save()
     }
     return candidaturaEncontrada;
 }

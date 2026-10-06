@@ -13,7 +13,7 @@ router.delete('/:id',candidaturaController.remover)
 
 router.put('/:id',candidaturaController.atualizar)
 
-router.put('/aprovados/:id', candidaturaController.atualizarAprovado)
+router.put('/aprovado/:id', candidaturaController.atualizarAprovado)
 
 router.put('/selecionado/:id', candidaturaController.atualizarSelecionado)
 export default router
