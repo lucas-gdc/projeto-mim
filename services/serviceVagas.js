@@ -16,7 +16,6 @@ export const createVagas = async ({
   ativa,
   quantidade,
 }) => {
-
   if (idade_i <= 0 || idade_f <= 0 || quantidade <= 0 || remuneracao <= 0) {
     throw new Error('Não pode cadastrar nehuma das idades, quantidades ou remunerações menores que 0!')
   }
@@ -59,29 +58,55 @@ export const createVagas = async ({
   return vagas
 }
 
-export const getVagas = async()=>{
+export const getVagas = async () => {
   const vagas = await Vagas.findAll()
 
-  if(!vagas){
+  if (!vagas) {
     throw new Error('Nenhuma vaga registrada')
   }
 
   return vagas
 }
 
-// export const updatePartido = async(id, {nome})=>{
-//   const partido = await Partido.findByPk(id)
+export const updateVagas = async (id, { endereco,
+      idade_i,
+      idade_f,
+      remuneracao,
+      data_horario,
+      descricao,
+      carga_horaria,
+      requisito,
+      continuidade,
+      escala,
+      beneficios,
+      id_pessoa,
+      ativa,
+      quantidade, }) => {
+  const vagas = await Vagas.findByPk(id)
 
-//   if(!partido){
-//     throw new Error('Partido não encontrado')
-//   }
+  if (!vagas) {
+    throw new Error('Vaga não encontrada')
+  }
 
-//   partido.update({
-//     nome: nome || partido.nome
-//   })
+  vagas.update({
+    endereco: endereco || vagas.endereco,
+    idade_i: idade_i || vagas.idade_i,
+    idade_f: idade_f || vagas.idade_f,
+    remuneracao: remuneracao || vagas.remuneracao,
+    data_horario: data_horario || vagas.data_horario,
+    descricao: descricao || vagas.descricao,
+    carga_horaria: carga_horaria || vagas.carga_horaria,
+    requisito: requisito || vagas.requisito,
+    continuidade: continuidade || vagas.continuidade,
+    escala: escala || vagas.escala,
+    beneficios: beneficios || vagas.beneficios,
+    id_pessoa: id_pessoa || vagas.id_pessoa,
+    ativa: ativa || vagas.ativa,
+    quantidade: quantidade || vagas.quantidade,
+  })
 
-//   return partido
-// }
+  return vagas
+}
 
 // export const deletePartido = async(id) =>{
 //   const partido = await Partido.findByPk(id)
