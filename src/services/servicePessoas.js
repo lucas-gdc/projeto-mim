@@ -63,44 +63,57 @@ export async function atualizarPessoa(id, dados, res) {
     if (!pessoa) {
         return res.status(404).json({ message: "Pessoa não encontrada." })
     }
-    const { cpf, nome, data_nascimento, endereco, email, telefone, senha} = dados
-    if (cpf && cpf !== pessoa.cpf) {
-        const cpfBuscado = await Pessoa.findOne({ where: { cpf } })
+    const { cpf, nome, data_nascimento, endereco, email, telefone, senha } = dados
+    const antimarcelo = (valor) => valor !== undefined && (valor === null || String(valor).trim() === '')
+    if ( antimarcelo(cpf) || antimarcelo(nome) || antimarcelo(data_nascimento) || antimarcelo(endereco) || antimarcelo(email) || antimarcelo(telefone) || antimarcelo(senha)) {
+        return res.status(400).json({ message: "Nenhum campo pode ser enviado vazio." })
+    }
+    const cpfFormatado = cpf?.trim()
+    const nomeFormatado = nome?.trim()
+    const emailFormatado = email?.trim()
+    const telefoneFormatado = telefone?.trim()
+    const enderecoFormatado = endereco?.trim()
+
+    if (cpfFormatado && cpfFormatado !== pessoa.cpf) {
+        const cpfBuscado = await Pessoa.findOne({ where: { cpf: cpfFormatado } })
         if (cpfBuscado) {
             return res.status(400).json({ message: "Este CPF já foi cadastrado." })
         }
-        if (!validarCpf(cpf)) {
+        if (!validarCpf(cpfFormatado)) {
             return res.status(400).json({ message: "O CPF deve ser válido" })
         }
     }
-    if (nome && !/^[\p{L}\s]+$/u.test(nome)) {
+
+    if (nomeFormatado && !/^[\p{L}\s]+$/u.test(nomeFormatado)) {
         return res.status(400).json({ message: "O nome deve conter somente letras." })
     }
-    if (email && !/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/g.test(email)) {
+
+    if (emailFormatado && !/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/g.test(emailFormatado)) {
         return res.status(400).json({ message: "O email precisa ser válido." })
     }
-    if (telefone && telefone.length !== 11) {
+
+    if (telefoneFormatado && telefoneFormatado.length !== 11) {
         return res.status(400).json({ message: "O número de telefone deve conter apenas números e 11 digítos" })
     }
-    if (senha !== undefined && senha === null) {
-        return res.status(400).json({ message: "A senha não deve ser vazia." })
-    }
+
     if (data_nascimento) {
         let dataValida = valida_data_nascimento({ data_nascimento })
         if (!dataValida) {
             return res.status(400).json({ message: "A pessoa deve ter mais de 14 anos." })
         }
     }
+
     await pessoa.update({
-        cpf: cpf ?? pessoa.cpf,
-        nome: nome ?? pessoa.nome,
+        cpf: cpfFormatado ?? pessoa.cpf,
+        nome: nomeFormatado ?? pessoa.nome,
         data_nascimento: data_nascimento ?? pessoa.data_nascimento,
-        endereco: endereco ?? pessoa.endereco,
-        email: email ?? pessoa.email,
-        telefone: telefone ?? pessoa.telefone,
+        endereco: enderecoFormatado ?? pessoa.endereco,
+        email: emailFormatado ?? pessoa.email,
+        telefone: telefoneFormatado ?? pessoa.telefone,
         senha: senha ?? pessoa.senha,
         data_modificacao: new Date()
     })
+
     return res.status(200).json(pessoa)
 }
 export async function removerPessoa(id) {
