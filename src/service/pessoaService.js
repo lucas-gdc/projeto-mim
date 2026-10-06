@@ -2,6 +2,10 @@ import validarCpf from 'validar-cpf';
 import Pessoa from '../models/Pessoa.js'
 import 'validar-cpf'
 
+export async function listarPessoas() {
+    return await Pessoa.findAll({ order: [['id', 'ASC']] })
+}
+
 export async function cadastrarPessoa(dados, res) {
     let sla = 0
     const { cpf, nome, data_nascimento, endereco, email, telefone, senha,  data_criacao, data_modificacao} = dados

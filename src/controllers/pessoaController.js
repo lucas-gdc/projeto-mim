@@ -2,7 +2,7 @@ import * as pessoaService from '../service/pessoaService.js'
 
 export  async function listar (req,res) {
     const pessoas = await pessoaService.listarPessoas()
-    return res.status(200).json(pessoa)
+    return res.status(200).json(pessoas)
 }
 
 export async function cadastrar (req,res) {
