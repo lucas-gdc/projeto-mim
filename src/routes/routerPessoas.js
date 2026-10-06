@@ -1,4 +1,4 @@
-import * as pessoaController from '../controllers/pessoaController.js'
+import * as pessoaController from '../controllers/controllerPessoas.js'
 import { Router } from 'express'
 
 const router = Router()
