@@ -16,5 +16,13 @@
     "sequelize": "^6.37.8",
     "sqlite3": "^6.0.1",
     "validar-cpf": "^3.1.1"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tecnico-0128/PROJETO-INTEGRADOR.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Tecnico-0128/PROJETO-INTEGRADOR/issues"
+  },
+  "homepage": "https://github.com/Tecnico-0128/PROJETO-INTEGRADOR#readme"
 }

@@ -15,7 +15,7 @@ export async function buscar (req,res) {
      if(!pessoa){
         return res.status(404).json({message: "A pessoa não foi encontrado."})
     }
-    return res.status(200).json(candidato)
+    return res.status(200).json(pessoa)
 }
 
 export async function remover (req,res) {
