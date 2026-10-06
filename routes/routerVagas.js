@@ -9,6 +9,6 @@ roteador.get('/', controller.getVagas)
 
 roteador.put('/:id', controller.updateVagas)
 
-// roteador.delete('/:id', controller.deleteVagas)
+roteador.delete('/:id', controller.deleteVagas)
 
 export default roteador

@@ -81,19 +81,19 @@ export const updateVagas = async(req, res) =>{
   }
 }
 
-// export const deleteCandidato = async(req, res)=>{
-//   try{
-//     const candidato = await service.deleteCandidato(req.params.id)
+export const deleteVagas = async(req, res)=>{
+  try{
+    const vagas = await service.deleteVagas(req.params.id)
 
-//     res.status(200).json({
-//       sucesso: true,
-//       dados: candidato
-//     })
+    res.status(200).json({
+      sucesso: true,
+      dados: vagas
+    })
 
-//   }catch(erro){
-//     res.status(400).json({
-//       sucesso: false,
-//       erro: erro.message
-//     })
-//   }
-// }
+  }catch(erro){
+    res.status(400).json({
+      sucesso: false,
+      erro: erro.message
+    })
+  }
+}

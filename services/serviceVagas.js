@@ -108,14 +108,14 @@ export const updateVagas = async (id, { endereco,
   return vagas
 }
 
-// export const deletePartido = async(id) =>{
-//   const partido = await Partido.findByPk(id)
+export const deleteVagas = async(id) =>{
+  const vagas = await Vagas.findByPk(id)
 
-//   if(!partido){
-//      throw new Error('Partido não encontrado')
-//   }
+  if(!vagas){
+     throw new Error('Vaga não encontrada')
+  }
 
-//   partido.destroy()
+  vagas.destroy()
 
-//   return partido
-// }
+  return vagas
+}
