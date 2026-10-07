@@ -25,7 +25,6 @@ const candidatura = sequelize.define('candidatura', {
   },
   selecionado: {
     type: DataTypes.BOOLEAN,
-    allowNull: false
   },
   data_selecao: {
     type: DataTypes.DATE,
