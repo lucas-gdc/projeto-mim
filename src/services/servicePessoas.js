@@ -22,15 +22,33 @@ export async function cadastrarPessoa(dados, res) {
         if (/^[\p{L}\s]+$/u.test(dados.nome)) {
             if (/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/g.test(dados.email)) {
                 if (dados.telefone.length == 11) {
-                    if (dados.senha != null) {
+                    if (dados.senha && dados.senha != undefined) {
                         if (validarCpf(dados.cpf)) {
                             if (!dados.data_criacao) {
                                 if (!dados.data_modificacao) {
                                     let data2 = valida_data_nascimento(dados)
-                                    if (data2) {
-                                        return Pessoa.create({ cpf, nome, data_nascimento, endereco, email, telefone, senha, data_criacao, data_modificacao })
+                                    if (dados.data_nascimento && dados.data_nascimento != undefined) {
+                                        if (data2) {
+                                            if (dados.endereco && dados.endereco != undefined) {
+                                                if (/^[\d/]+$/u.test(dados.data_nascimento)) {
+                                                    if (/^\d+$/.test(dados.telefone)) {
+                                                        return Pessoa.create({ cpf, nome, data_nascimento, endereco, email, telefone, senha, data_criacao, data_modificacao })
+                                                        res.status(201)
+                                                    } else {
+                                                        res.status(400).json({ message: "O telefone deve conter somente números." })
+                                                    }
+                                                } else {
+                                                    res.status(400).json({ message: "A data de nascimento só pode números e barras." })
+                                                }
+                                            }
+                                            else {
+                                                res.status(400).json({ message: "O endereço não pode ser vaziao." })
+                                            }
+                                        } else {
+                                            res.status(400).json({ message: "A pessoa deve ter mais de 14 anos." })
+                                        }
                                     } else {
-                                        res.status(400).json({ message: "A pessoa deve ter mais de 14 anos." })
+                                        res.status(400).json({ message: "A data de nascimento não pode ser vazia." })
                                     }
                                 } else {
                                     res.status(400).json({ message: "A data de modificação vai ser passada automaticamente." })
@@ -63,7 +81,7 @@ export async function atualizarPessoa(id, dados, res) {
     if (!pessoa) {
         return res.status(404).json({ message: "Pessoa não encontrada." })
     }
-    const { cpf, nome, data_nascimento, endereco, email, telefone, senha} = dados
+    const { cpf, nome, data_nascimento, endereco, email, telefone, senha } = dados
     if (cpf && cpf !== pessoa.cpf) {
         const cpfBuscado = await Pessoa.findOne({ where: { cpf } })
         if (cpfBuscado) {
