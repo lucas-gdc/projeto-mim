@@ -1,8 +1,14 @@
 import * as pessoaService from '../services/servicePessoas.js'
+import * as loginService from '../services/serviceLogin.js'
 
 export  async function listar (req,res) {
     const pessoas = await pessoaService.listarPessoas()
     return res.status(200).json(pessoas)
+}
+
+export  async function logar (req,res) {
+    const login = await loginService.loginPessoa(req.body, res)
+    return res.status(200).json(login)
 }
 
 export async function cadastrar (req,res) {

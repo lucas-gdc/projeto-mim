@@ -3,6 +3,8 @@ import candidaturasRouter from './src/routes/routerCandidaturas.js'
 import pessoasRouter from './src/routes/routerPessoas.js'
 import vagasRouter from './src/routes/routerVagas.js'
 import sequelize from './src/config/database.js'
+import routerLogin from './src/routes/routerLogin.js'
+
 
 const app = express()
 
@@ -16,6 +18,7 @@ app.use((req, res, next) => {
 app.use('/candidaturas', candidaturasRouter);
 app.use('/pessoa', pessoasRouter)
 app.use('/vagas', vagasRouter)
+app.use('/login', routerLogin)
 
 app.use((req, res) => {
     res.status(404).json({

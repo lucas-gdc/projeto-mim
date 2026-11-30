@@ -22,7 +22,7 @@ export async function cadastrarPessoa(dados, res) {
         if (/^[\p{L}\s]+$/u.test(dados.nome)) {
             if (/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/g.test(dados.email)) {
                 if (dados.telefone.length == 11) {
-                    if (dados.senha && dados.senha != undefined) {
+                    if (dados.senha && dados.senha != undefined && dados.senha > 7) {
                         if (validarCpf(dados.cpf)) {
                             if (!dados.data_criacao) {
                                 if (!dados.data_modificacao) {
@@ -60,7 +60,7 @@ export async function cadastrarPessoa(dados, res) {
                             res.status(400).json({ message: "O CPF deve ser válido" })
                         }
                     } else {
-                        res.status(400).json({ message: "A senha não deve ser vazia." })
+                        res.status(400).json({ message: "A senha não deve ser vazia e deve ter no minímo 8 caracteres." })
                     }
                 } else {
                     res.status(400).json({ message: "O número de telefone deve conter apenas números e 11 digítos" })
