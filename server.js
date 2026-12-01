@@ -1,13 +1,14 @@
 import express from 'express'
+import cors from 'cors'
 import candidaturasRouter from './src/routes/routerCandidaturas.js'
 import pessoasRouter from './src/routes/routerPessoas.js'
 import vagasRouter from './src/routes/routerVagas.js'
 import sequelize from './src/config/database.js'
 import routerLogin from './src/routes/routerLogin.js'
 
-
 const app = express()
 
+app.use(cors())
 app.use(express.json())
 
 app.use((req, res, next) => {
@@ -15,7 +16,7 @@ app.use((req, res, next) => {
     next()
 })
 
-app.use('/candidaturas', candidaturasRouter);
+app.use('/candidaturas', candidaturasRouter)
 app.use('/pessoa', pessoasRouter)
 app.use('/vagas', vagasRouter)
 app.use('/login', routerLogin)

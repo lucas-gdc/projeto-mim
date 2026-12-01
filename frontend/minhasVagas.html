@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Minhas Vagas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vagas.js" defer></script>
+</head>
+<body>
+    <div class="topo">
+        <h1>💼 Sistema de Recrutamento 💼</h1>
+    </div>
+
+    <div class="menu">
+        --<a href="home.html">Home</a>--
+        <a href="minhasVagas.html" class="ativo">Minhas Vagas</a>--
+        <a href="cadastrarVaga.html">Cadastrar Vaga</a>--
+        <a href="editarVaga.html">Editar Vaga</a>--
+        <a href="candidatura.html">Candidatura</a>--
+        <a href="minhasCandidaturas.html">Minhas Candidaturas</a>--
+        <a href="perfil.html">Meu Perfil</a>--
+        <a href="editarPerfil.html">Editar Perfil</a>--
+        <a href="index.html"><button type="button" onclick="sair()">Sair</button></a>
+    </div>
+
+    <div class="principal">
+        <div class="formulario-venda">
+            <h2>Vagas que eu criei</h2>
+            <a href="cadastrarVaga.html"><button type="button">Adicionar Vaga</button></a>
+        </div>
+    </div>
+
+    <!-- Espaço onde o vagas.js vai mostrar as vagas da pessoa ou a mensagem de vazio -->
+    <div class="principal" id="lista-minhas-vagas"></div>
+
+</body>
+</html>

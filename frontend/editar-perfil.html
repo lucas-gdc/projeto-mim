@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Perfil</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="pessoa.js" defer></script>
+</head>
+<body>
+    <div class="topo">
+        <h1>Sistema de Recrutamento </h1>
+    </div>
+
+  <div class="menu">
+        --<a href="home.html">Home</a>--
+        <a href="cadastrarVaga.html">Cadastrar Vaga</a>--
+        <a href="editar-vaga.html">Editar Vaga</a>--
+        <a href="cadastrarCandidatura.html">Candidatura</a>--
+        <a href="minhas-candidaturas.html">Minhas Candidaturas</a>--
+        <a href="perfil.html">Meu Perfil</a>--
+        <a href="editar-perfil.html">Editar Perfil</a>--
+        <a href="index.html"><button type="button" onclick="sair()">Sair</button></a>--
+    </div>
+
+    <div class="principal">
+        <div class="formulario-venda">
+            <h2>Editar Perfil</h2>
+
+            <label>Nome:</label><br>
+            <input id="nome" type="text"><br><br>
+
+            <label>CPF:</label><br>
+            <input id="cpf" type="text"><br><br>
+
+            <label>Data de Nascimento:</label><br>
+            <input id="data_nascimento" type="date"><br><br>
+
+            <label>Endereço:</label><br>
+            <input id="endereco" type="text"><br><br>
+
+            <label>E-mail:</label><br>
+            <input id="email" type="email"><br><br>
+
+            <label>Telefone:</label><br>
+            <input id="telefone" type="text"><br><br>
+
+            <label>Nova Senha:</label><br>
+            <input id="senha" type="password"><br><br>
+
+            <button id="salvar" onclick="atualizarPerfil()">Salvar Alterações</button>
+            <a href="perfil.html"><button type="button">Cancelar</button></a>
+        </div>
+    </div>
+</body>
+</html>

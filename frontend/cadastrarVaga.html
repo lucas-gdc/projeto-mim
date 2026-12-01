@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Vaga</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vagas.js" defer></script>
+</head>
+<body>
+    <div class="topo">
+        <h1>Sistema de Recrutamento</h1>
+    </div>
+
+    <div class="menu">
+        --<a href="home.html">Home</a>--
+        <a href="minhasVagas.html">Minhas Vagas</a>--
+        <a href="cadastrarVaga.html" class="ativo">Cadastrar Vaga</a>--
+        <a href="editar-vaga.html">Editar Vaga</a>--
+        <a href="cadastrarCandidatura.html">Candidatura</a>--
+        <a href="minhas-candidaturas.html">Minhas Candidaturas</a>--
+        <a href="perfil.html">Meu Perfil</a>--
+        <a href="editar-perfil.html">Editar Perfil</a>--
+        <a href="index.html"><button type="button" onclick="sair()">Sair</button></a>--
+    </div>
+
+    <div class="principal">
+        <div class="formulario-venda">
+            <h2>Cadastrar Vaga</h2>
+
+            <label>Endereço:</label><br>
+            <input type="text" id="endereco"><br><br>
+
+            <label>Idade Mínima:</label><br>
+            <input type="number" id="idade_i"><br><br>
+
+            <label>Idade Máxima:</label><br>
+            <input type="number" id="idade_f"><br><br>
+
+            <label>Remuneração:</label><br>
+            <input type="number" id="remuneracao"><br><br>
+
+            <label>Data e Horário:</label><br>
+            <input type="text" id="data_horario"><br><br>
+
+            <label>Descrição:</label><br>
+            <input type="text" id="descricao"><br><br>
+
+            <label>Carga Horária:</label><br>
+            <input type="text" id="carga_horaria"><br><br>
+
+            <label>Requisitos:</label><br>
+            <input type="text" id="requisito"><br><br>
+
+            <label>Escala:</label><br>
+            <input type="text" id="escala"><br><br>
+
+            <label>Benefícios:</label><br>
+            <input type="text" id="beneficios"><br><br>
+
+            <label>Quantidade de Vagas:</label><br>
+            <input type="number" id="quantidade"><br><br>
+
+            <label>Status da Vaga:</label><br>
+            <input type="radio" id="continuidade" name="tipo_vaga"> Continuidade<br>
+            <input type="radio" id="ativa" name="tipo_vaga"> Vaga Ativa<br><br>
+
+            <button type="button" onclick="cadastrarv()">Cadastrar Vaga</button>
+            <a href="home.html"><button type="button">Voltar</button></a>
+        </div>
+    </div>
+
+    <div class="principal" id="lista-vaga"></div>
+</body>
+</html>

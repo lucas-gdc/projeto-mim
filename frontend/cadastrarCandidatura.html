@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Candidatura</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="candidatura.js" defer></script>
+</head>
+<body>
+    <div class="topo">
+        <h1>Sistema de Recrutamento</h1>
+    </div>
+
+    <div class="menu">
+        --<a href="home.html">Home</a>--
+        <a href="minhasVagas.html">Minhas Vagas</a>--
+        <a href="cadastrarVaga.html">Cadastrar Vaga</a>--
+        <a href="cadastrarCandidatura.html" class="ativo">Candidatura</a>--
+        <a href="minhas-candidaturas.html">Minhas Candidaturas</a>--
+        <a href="perfil.html">Meu Perfil</a>--
+        <a href="editar-perfil.html">Editar Perfil</a>--
+        <a href="index.html"><button type="button" onclick="sair()">Sair</button></a>--
+    </div>
+
+    <div class="principal">
+        <div class="formulario-venda">
+            <h2>Confirmar Candidatura</h2>
+
+            <label>ID da Pessoa:</label><br>
+            <input id="id_pessoa" type="number"><br><br>
+
+            <label>ID da Vaga:</label><br>
+            <input id="id_vaga" type="number"><br><br>
+
+            <button type="button" onclick="cadastrarcand()">Confirmar Candidatura</button>
+            <a href="home.html"><button type="button">Voltar</button></a>
+        </div>
+    </div>
+</body>
+</html>
