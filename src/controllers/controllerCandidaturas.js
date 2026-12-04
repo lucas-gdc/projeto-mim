@@ -2,7 +2,6 @@ import * as candidaturaService from '../services/serviceCandidaturas.js'
 
 export async function listar(req, res) {
   const candidatura = await candidaturaService.listarCandidatura()
-
   return res.status(200).json(candidatura)
 }
 
@@ -10,6 +9,7 @@ export async function cadastrar(req, res) {
   const candidatura = await candidaturaService.cadastrarCandidatura(req.body)
   return res.status(201).json(candidatura)
 }
+
 export async function buscar_id(req, res) {
   const candidatura = await candidaturaService.buscarCandidaturaPorId(req.params.id)
   if (!candidatura) {
@@ -25,6 +25,7 @@ export async function remover(req, res) {
   }
   return res.status(200).json(candidatura)
 }
+
 export async function atualizar(req, res) {
   const candidatura = await candidaturaService.atualizarCandidatura(req.params.id, req.body)
   if (!candidatura) {
@@ -34,17 +35,17 @@ export async function atualizar(req, res) {
 }
 
 export async function atualizarAprovado(req, res) {
-  const candidatura = await candidaturaService.aprovadoParaVaga(req.params.id);
+  const candidatura = await candidaturaService.aprovadoParaVaga(req.params.id)
   if (!candidatura) {
-    return res.status(404).json({ message: 'Candidatura não encontrada' });
+    return res.status(404).json({ message: 'Candidatura não encontrada' })
   }
   return res.status(200).json(candidatura)
 }
 
 export async function atualizarSelecionado(req, res) {
-  const candidatura = await candidaturaService.selecionadoParaVaga(req.params.id);
+  const candidatura = await candidaturaService.selecionadoParaVaga(req.params.id)
   if (!candidatura) {
-    return res.status(404).json({ message: 'Candidatura não encontrada' });
+    return res.status(404).json({ message: 'Candidatura não encontrada' })
   }
   if (candidatura.aprovar !== false) {
     return res.status(400).json({ message: 'O candidato precisa ser aprovado para a vaga primeiro' })

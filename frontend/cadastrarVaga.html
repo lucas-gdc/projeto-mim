@@ -1,27 +1,31 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Vaga</title>
     <link rel="stylesheet" href="style.css">
+    <script src="pessoa.js" defer></script>
     <script src="vagas.js" defer></script>
+
 </head>
+
 <body>
     <div class="topo">
         <h1>Sistema de Recrutamento</h1>
     </div>
 
-    <div class="menu">
+   <div class="menu">
         --<a href="home.html">Home</a>--
-        <a href="minhasVagas.html">Minhas Vagas</a>--
-        <a href="cadastrarVaga.html" class="ativo">Cadastrar Vaga</a>--
+        <a href="minhasVagas.html" class="ativo">Minhas Vagas</a>--
+        <a href="cadastrarVaga.html">Cadastrar Vaga</a>--
         <a href="editar-vaga.html">Editar Vaga</a>--
-        <a href="cadastrarCandidatura.html">Candidatura</a>--
+        <a href="candidatura.html">Candidaturas nas vagas</a>--
         <a href="minhas-candidaturas.html">Minhas Candidaturas</a>--
         <a href="perfil.html">Meu Perfil</a>--
         <a href="editar-perfil.html">Editar Perfil</a>--
-        <a href="index.html"><button type="button" onclick="sair()">Sair</button></a>--
+        <a href="index.html"><button type="button" onclick="sair()">Sair</button></a>
     </div>
 
     <div class="principal">
@@ -62,8 +66,11 @@
             <input type="number" id="quantidade"><br><br>
 
             <label>Status da Vaga:</label><br>
-            <input type="radio" id="continuidade" name="tipo_vaga"> Continuidade<br>
-            <input type="radio" id="ativa" name="tipo_vaga"> Vaga Ativa<br><br>
+            <select id="status_vaga">
+                <option value="continuidade">Continuidade</option>
+                <option value="ativa">Vaga Ativa</option>
+            </select><br><br>
+
 
             <button type="button" onclick="cadastrarv()">Cadastrar Vaga</button>
             <a href="home.html"><button type="button">Voltar</button></a>
@@ -72,4 +79,5 @@
 
     <div class="principal" id="lista-vaga"></div>
 </body>
+
 </html>

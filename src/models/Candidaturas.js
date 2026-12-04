@@ -1,6 +1,6 @@
 import Sequelize from 'sequelize'
 import sequelize from '../config/database.js'
-const {DataTypes} = Sequelize
+const { DataTypes } = Sequelize
 
 const candidatura = sequelize.define('candidatura', {
   id: {
@@ -22,9 +22,11 @@ const candidatura = sequelize.define('candidatura', {
   },
   aprovar: {
     type: DataTypes.BOOLEAN,
+    defaultValue: false
   },
   selecionado: {
     type: DataTypes.BOOLEAN,
+    defaultValue: false
   },
   data_selecao: {
     type: DataTypes.DATE,
@@ -34,4 +36,5 @@ const candidatura = sequelize.define('candidatura', {
   timestamps: false,
   tableName: 'candidatura'
 })
+
 export default candidatura

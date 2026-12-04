@@ -48,22 +48,35 @@ async function cadastrarp() {
                     }
                 }
                 if (!achou) {
+                    let dataFormatada = data_nascimento.value;
+                    if (data_nascimento.value[4] === '-') {
+                        dataFormatada = data_nascimento.value.slice(8, 10) + '/' + data_nascimento.value.slice(5, 7) + '/' + data_nascimento.value.slice(0, 4);
+                    }
+
                     const pessoa = {
                         cpf: cpf.value,
                         nome: nome.value,
-                        data_nascimento: data_nascimento.value,
+                        data_nascimento: dataFormatada,
                         endereco: endereco.value,
                         email: email.value,
                         telefone: telefone.value,
                         senha: senha.value
                     }
-                    await fetch('http://localhost:3000/pessoa', {
+                    const resposta = await fetch('http://localhost:3000/pessoa', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(pessoa)
                     })
+                    const resultado = await resposta.json()
+
+                    if (!resposta.ok) {
+                        alert(resultado.message)
+                        return
+                    }
+
+                    localStorage.setItem("id_pessoa", JSON.stringify(resultado.id))
                     alert(pessoa.nome + " está cadastrado(a).")
-                    await buscar_pessoa();
+                    document.getElementById('ir-home').click()
                 }
             } else {
                 alert(`O CPF deve conter somente 11 digítos e somente números!`)
@@ -100,7 +113,6 @@ async function login() {
 
         localStorage.setItem("id_pessoa", JSON.stringify(p.id))
         alert("Login realizado com sucesso!")
-        window.location.href = "home.html"
     } else {
         alert(`CPF e senha não podem ser vazios!`)
     }
@@ -108,8 +120,18 @@ async function login() {
 
 async function mostrarp() {
     const id = JSON.parse(localStorage.getItem("id_pessoa"))
+    if (!id) {
+        dados_perfil.innerHTML = "<p>Nenhuma pessoa logada.</p>";
+        return;
+    }
+
     const busca = await fetch(`http://localhost:3000/pessoa/${id}`)
     const p = await busca.json()
+
+    if (!busca.ok) {
+        dados_perfil.innerHTML = `<p>${p.message}</p>`;
+        return;
+    }
 
     dados_perfil.innerHTML = `
         <p>Nome: ${p.nome}</p>
@@ -122,7 +144,6 @@ async function mostrarp() {
 }
 
 function editarPerfil() {
-    window.location.href = "editar-perfil.html"
 }
 
 async function carregarp() {
@@ -133,7 +154,11 @@ async function carregarp() {
 
         nome.value = p.nome
         cpf.value = p.cpf
-        data_nascimento.value = p.data_nascimento
+        if (p.data_nascimento && p.data_nascimento[2] === '/') {
+            data_nascimento.value = p.data_nascimento.slice(6, 10) + '-' + p.data_nascimento.slice(3, 5) + '-' + p.data_nascimento.slice(0, 2);
+        } else {
+            data_nascimento.value = p.data_nascimento;
+        }
         endereco.value = p.endereco
         email.value = p.email
         telefone.value = p.telefone
@@ -144,32 +169,37 @@ async function carregarp() {
 async function atualizarPerfil() {
     const id = JSON.parse(localStorage.getItem("id_pessoa"))
     if (nome.value.trim() && cpf.value.trim() && data_nascimento.value.trim() && endereco.value.trim() && email.value.trim() && telefone.value.trim() && senha.value.trim()) {
+        let dataFormatada = data_nascimento.value;
+        if (data_nascimento.value[4] === '-') {
+            dataFormatada = data_nascimento.value.slice(8, 10) + '/' + data_nascimento.value.slice(5, 7) + '/' + data_nascimento.value.slice(0, 4);
+        }
+
         const pessoa = {
             cpf: cpf.value,
             nome: nome.value,
-            data_nascimento: data_nascimento.value,
+            data_nascimento: dataFormatada,
             endereco: endereco.value,
             email: email.value,
             telefone: telefone.value,
             senha: senha.value
         }
 
-        await fetch(`http://localhost:3000/pessoa/${id}`, {
+        const resposta = await fetch(`http://localhost:3000/pessoa/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(pessoa)
         })
+        const resultado = await resposta.json()
+
+        if (!resposta.ok) {
+            alert(resultado.message)
+            return
+        }
 
         alert(pessoa.nome + " foi atualizado(a).")
-        window.location.href = "perfil.html"
     } else {
         alert(`Todos os campos devem ser preenchidos!`)
     }
-}
-
-function sair() {
-    localStorage.removeItem("id_pessoa")
-    window.location.href = "login.html"
 }
 
 function sair() {
